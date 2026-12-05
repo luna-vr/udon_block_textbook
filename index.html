@@ -159,6 +159,20 @@
 </ul>
 <h3>数・オンオフ・文字の箱には「同期」がある</h3>
 <p>数値・オンオフ・文字の宣言ブロックには「みんなと同期する」というチェックがあります。これをオンにすると、その箱の中身が<b>ワールドにいる全員で同じ</b>になります（第6章で使います）。自分だけの箱でよければ、オフのままで大丈夫です。</p>
+<h3>リスト＝「仕切りのある長い箱」</h3>
+<p>箱が何個も並んだものを <b>リスト（配列）</b> と言います。<span class="blk vr">リストの変数</span> ブロックで、「何のリストか」と「何個分か」を決めて用意します。たとえば「オブジェクトのリスト・3個分」なら、ドアを3つまとめて扱えます。</p>
+<ul>
+  <li>中身は <b>0番目から</b> 数えます。3個のリストなら、番号は 0・1・2 です（ここが普通の数え方と違うので注意）</li>
+  <li>個数は後から増やせません。宣言のときに決めた個数が上限です</li>
+  <li><span class="blk vr">リスト ○○ の □ 番目</span> で取り出し、<span class="blk vr">リスト ○○ の □ 番目を △ にする</span> で入れ替え、<span class="blk vr">リスト ○○ の長さ</span> で個数が分かります</li>
+  <li>オブジェクトや場所のリストは、UnityのInspectorで実物を割り当てます（個数分の欄が出ます）</li>
+</ul>
+<div class="recipe"><div class="rt">ミニ実践：3つの箱をまとめて切り替える</div>
+<span class="blk vr">リストの変数 boxes（オブジェクト・3個）</span><br>
+<span class="blk ev">調べたとき（Interact）</span>
+<div class="stack"><span class="blk vr">リスト boxes の全部を 表示・非表示を切り替える</span></div>
+<p style="margin:.4em 0 0;">出てくるコードは、リストの中身を1つずつ順番に切り替える繰り返し（for文）です。まとめて操作したい物が多いほど、リストの出番です。</p>
+</div>
 <div class="warn"><b class="t">オブジェクト・場所・音の箱は「空っぽ」で生まれます</b>
 この3種類の箱は、宣言しただけでは中身が空です。あとで Unity の画面（Inspector）で、実際のドアや場所を箱に割り当てます（第8章）。「宣言＝箱の用意」「割り当て＝中身を入れる」という2段階だと覚えてください。</div>
 
@@ -327,7 +341,7 @@ public void Return()
 ここまでできれば、「ブロックで設計 → コード化 → Unityで実装」の一連の流れは完成です。あとは第9章の一覧を見ながら、ブロックの組み合わせを試してみてください。</div>
 
 <h2 id="ch9"><span class="ch">第9章</span>ブロック全一覧</h2>
-<p>ツールに入っている全32ブロックの早見表です。「コード風」は、表記切り替えをしたときの表示です。</p>
+<p>ツールに入っている全37ブロックの早見表です。「コード風」は、表記切り替えをしたときの表示です。</p>
 <h3>イベント（5）</h3>
 <table>
   <tr><th>やさしい日本語</th><th>コード風</th><th>意味</th><th>出てくるコード</th></tr>
@@ -373,6 +387,15 @@ public void Return()
   <tr><td>表示する／隠す</td><td class="c">SetActive(true/false)</td><td>オブジェクトを出す・消す</td><td class="c">targetObj.SetActive(true);</td></tr>
   <tr><td>表示・非表示を切り替える</td><td class="c">SetActive(切替)</td><td>出ていたら消す、消えていたら出す</td><td class="c">targetObj.SetActive(!targetObj.activeSelf);</td></tr>
   <tr><td>プレイヤーをここへテレポート</td><td class="c">TeleportTo()</td><td>自分を場所の変数の位置へ飛ばす</td><td class="c">Networking.LocalPlayer.TeleportTo(…)</td></tr>
+</table>
+<h3>リスト（5）</h3>
+<table>
+  <tr><th>やさしい日本語</th><th>コード風</th><th>意味</th><th>出てくるコード</th></tr>
+  <tr><td>リストの変数</td><td class="c">配列変数宣言</td><td>同じ種類の箱を、決めた個数だけ並べて用意する</td><td class="c">public int[] scores = new int[5];</td></tr>
+  <tr><td>リスト ○○ の □ 番目</td><td class="c">○○[□]</td><td>リストの指定した番号の中身を取り出す（番号は0から）</td><td class="c">scores[1]</td></tr>
+  <tr><td>リスト ○○ の □ 番目を △ にする</td><td class="c">○○[□] = △</td><td>リストの指定した番号に値を入れる</td><td class="c">scores[2] = 10;</td></tr>
+  <tr><td>リスト ○○ の長さ</td><td class="c">○○.Length</td><td>リストの個数</td><td class="c">scores.Length</td></tr>
+  <tr><td>リスト ○○ の全部を 表示／隠す／切り替え</td><td class="c">for + SetActive</td><td>オブジェクトのリスト全員をまとめて操作する</td><td class="c">for (…) { doors[i].SetActive(true); }</td></tr>
 </table>
 <h3>音・同期・その他（6）</h3>
 <table>
